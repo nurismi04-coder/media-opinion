@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MPI Asking and Giving Opinion</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#f1f5f9;color:#24364b}
+header{background:linear-gradient(130deg,#173d70,#3477b9);color:white;padding:28px 18px;text-align:center}
+header h1{font-size:clamp(25px,6vw,40px)}
+header p{color:#ffe17a}
+nav{display:flex;overflow-x:auto;gap:7px;padding:10px;background:#e7edf5;position:sticky;top:0;z-index:2}
+nav button{border:0;padding:12px 16px;border-radius:9px;background:white;color:#173d70;font-weight:bold;white-space:nowrap}
+nav button.active{background:#173d70;color:white}
+main{max-width:850px;margin:auto;padding:14px}
+section{display:none}
+section.active{display:block}
+.card{background:white;padding:18px;border-radius:14px;margin:12px 0;box-shadow:0 2px 8px #0000000b}
+h2{color:#173d70}
+h3{color:#285d91}
+button{cursor:pointer}
+.action{background:#245d99;color:white;border:0;border-radius:9px;padding:11px 16px;margin:5px 3px}
+.yellow{background:#f5ca50;color:#25364b}
+.choice{display:block;width:100%;padding:12px;margin:7px 0;text-align:left;background:white;border:1px solid #cbd5e1;border-radius:9px}
+.choice.selected{background:#e1efff;border:2px solid #3473b6}
+.choice.correct{background:#dcfce7}
+.choice.wrong{background:#fee2e2}
+input,select{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:8px;margin:6px 0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.game{background:#f1f6fc;border:1px solid #dbe5f0;padding:15px;border-radius:12px}
+.feedback{padding:12px;background:#f1f5f9;border-radius:9px;margin:10px 0}
+.tag{background:#fff0b9;padding:5px 10px;border-radius:20px;font-size:12px}
+.hidden{display:none!important}
+.certificate{border:9px double #c49a27;text-align:center;padding:25px;background:#fffdf4;color:#173d70}
+.certificate h1{font-family:Georgia,serif}
+footer{text-align:center;padding:20px;color:#64748b;font-size:12px}
+@media(max-width:480px){.grid{grid-template-columns:1fr}.card{padding:14px}}
+@media print{
+ body *{visibility:hidden}
+ #certificate,#certificate *{visibility:visible}
+ #certificate{position:absolute;top:0;left:0;width:100%;display:block!important}
+ .no-print{display:none!important}
+}
+</style>
+</head>
+<body>
+
+<header>
+<div>🎓 MEDIA PEMBELAJARAN INTERAKTIF · FASE E</div>
+<h1>ASKING & GIVING OPINION</h1>
+<p>Let's Express Our Opinions!</p>
+<p>Nur Ismi, S.Pd | SMAN 22 GOWA</p>
+</header>
+
+<nav>
+<button class="active" onclick="tab('tujuan',this)">🎯 TUJUAN</button>
+<button onclick="tab('materi',this)">📚 MATERI</button>
+<button onclick="tab('bermain',this)">🎮 BERMAIN</button>
+<button onclick="tab('berlatih',this)">✍️ BERLATIH</button>
+<button onclick="tab('tentang',this)">👩‍🏫 TENTANG</button>
+</nav>
+
+<main>
+<section id="tujuan" class="active">
+<div class="card">
+<h2>🎯 Tujuan Pembelajaran</h2>
+<p>Peserta didik mampu:</p>
+<ol>
+<li>Mengidentifikasi ungkapan Asking Opinion.</li>
+<li>Mengidentifikasi ungkapan Giving Opinion.</li>
+<li>Mengaplikasikan ungkapan meminta dan memberikan pendapat.</li>
+<li>Merespons pendapat dengan santun.</li>
+</ol>
+</div>
+<div class="card">
+<h2>🌟 Manfaat Pembelajaran</h2>
+<div class="grid">
+<div class="game">💬<h3>Komunikasi</h3>Melatih berbicara bahasa Inggris.</div>
+<div class="game">🧠<h3>Berpikir kritis</h3>Mengembangkan ide dan pendapat.</div>
+<div class="game">🤝<h3>Kolaborasi</h3>Menghargai pendapat orang lain.</div>
+<div class="game">🚀<h3>Percaya diri</h3>Berani mengungkapkan pendapat.</div>
+</div>
+</div>
+<div class="card">
+<h2>Welcome, Students!</h2>
+<p>Are you ready to learn English? Let's start our journey!</p>
+<button class="action" onclick="tab('materi')">Mulai Belajar →</button>
+</div>
+</section>
+
+<section id="materi">
+<div class="card">
+<h2>📚 What is Opinion?</h2>
+<p>Opinion adalah pendapat atau pandangan seseorang tentang suatu hal.</p>
+<h3>1. Asking for Opinion</h3>
+<ul>
+<li>What do you think about ...?</li>
+<li>What is your opinion about ...?</li>
+<li>How do you feel about ...?</li>
+<li>Do you think ...?</li>
+<li>What's your view on ...?</li>
+</ul>
+<h3>2. Giving Opinion</h3>
+<ul>
+<li>In my opinion, ...</li>
+<li>I think ...</li>
+<li>I believe that ...</li>
+<li>From my point of view, ...</li>
+<li>As far as I am concerned, ...</li>
+</ul>
+<h3>3. Agreeing and Disagreeing</h3>
+<p><b>Agreeing:</b> I agree with you. / Exactly! / That's a good point.</p>
+<p><b>Disagreeing:</b> I respectfully disagree. / I see your point, but ...</p>
+</div>
+<div class="card">
+<h2>🗣️ Example Dialogue</h2>
+<p><b>Andi:</b> What do you think about online learning?</p>
+<p><b>Siti:</b> In my opinion, online learning is useful.</p>
+<p><b>Andi:</b> Why do you think so?</p>
+<p><b>Siti:</b> Because we can study anywhere.</p>
+<p><b>Andi:</b> I agree with you!</p>
+</div>
+<div class="card">
+<h2>⚡ Quick Quiz</h2>
+<p>Which expression asks for an opinion?</p>
+<div id="quick"></div>
+<div id="quickResult" class="feedback"></div>
+</div>
+</section>
+
+<section id="bermain">
+<div class="card">
+<h2>🎮 Let's Play!</h2>
+<p>Pilih salah satu permainan berikut.</p>
+<div class="grid">
+<button class="game" onclick="play(0)">🧩<h3>Game 1</h3>Choose the Expression</button>
+<button class="game" onclick="play(1)">💬<h3>Game 2</h3>Complete the Dialogue</button>
+<button class="game" onclick="play(2)">🔀<h3>Game 3</h3>Arrange the Words</button>
+<button class="game" onclick="play(3)">🎯<h3>Game 4</h3>Opinion Challenge</button>
+<button class="game" onclick="play(4)">🧠<h3>Game 5</h3>Memory Matching</button>
+</div>
+</div>
+<div class="card hidden" id="gameArea">
+<h2 id="gameTitle">Game</h2>
+<div id="gameContent"></div>
+<div id="gameFeedback" class="feedback"></div>
+<button class="action" onclick="document.getElementById('gameArea').classList.add('hidden')">Kembali</button>
+</div>
+</section>
+
+<section id="berlatih">
+<div class="card">
+<h2>✍️ Evaluation</h2>
+<p>Jawablah 10 soal berikut dengan benar.</p>
+<label>Nama siswa</label>
+<input id="student" placeholder="Nama lengkap">
+<label>Kelas</label>
+<input id="kelas" placeholder="Contoh: X-1">
+<div id="question"></div>
+<div id="navigation"></div>
+<div class="feedback" id="result"></div>
+<button class="action yellow" onclick="finish()">Selesaikan Evaluasi</button>
+</div>
+<div class="card hidden" id="certificate">
+<div class="certificate">
+<div style="font-size:45px">🏆</div>
+<p>SMAN 22 GOWA</p>
+<h1>CERTIFICATE OF ACHIEVEMENT</h1>
+<p>This certificate is proudly presented to</p>
+<h2 id="certName" style="border-bottom:2px solid #c49a27;padding:12px">Student</h2>
+<p>For completing the English Learning Activity</p>
+<h2>ASKING AND GIVING OPINION</h2>
+<h3 id="certScore">Score: 0</h3>
+<p id="certDate"></p>
+<br>
+<p>Nur Ismi, S.Pd</p>
+<p>Teacher / Developer</p>
+</div>
+<div class="no-print">
+<button class="action" onclick="window.print()">🖨️ Cetak / Simpan PDF</button>
+</div>
+</div>
+</section>
+
+<section id="tentang">
+<div class="card" style="text-align:center">
+<div style="font-size:55px">👩‍🏫</div>
+<h2>Profil Pengembang</h2>
+<h3>Nur Ismi, S.Pd</h3>
+<p>SMAN 22 GOWA</p>
+</div>
+<div class="card">
+<h2>📖 Deskripsi</h2>
+<p>MPI ini dikembangkan sebagai media pembelajaran Bahasa Inggris Fase E dengan topik Asking and Giving Opinion. Materi disajikan melalui penjelasan, dialog, permainan, dan evaluasi interaktif.</p>
+</div>
+<div class="card">
+<h2>📚 Referensi</h2>
+<ul>
+<li>Capaian Pembelajaran Bahasa Inggris Fase E.</li>
+<li>Buku Bahasa Inggris SMA/SMK Kelas X Kurikulum Merdeka.</li>
+<li>Materi Asking and Giving Opinion.</li>
+</ul>
+</div>
+<div class="card">
+<h2>🎨 Aset Media</h2>
+<p>Warna biru, abu-abu, dan kuning. Ikon, tombol, kartu, dan elemen permainan dibuat menggunakan HTML, CSS, dan JavaScript.</p>
+</div>
+</section>
+</main>
+<footer>
+MPI ASKING AND GIVING OPINION<br>
+Developed by Nur Ismi, S.Pd · SMAN 22 GOWA
+</footer>
+
+<script>
+function tab(id,btn){
+document.querySelectorAll('main section').forEach(x=>x.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+document.querySelectorAll('nav button').forEach(x=>x.classList.remove('active'));
+if(btn)btn.classList.add('active');
+else document.querySelectorAll('nav button')[1].classList.add('active');
+window.scrollTo(0,0);
+}
+
+const quick=[
+['What do you think about school?','Benar! Ini ungkapan Asking Opinion.'],
+['I agree with you.','Bukan. Ini ungkapan persetujuan.'],
+['In my opinion, it is good.','Bukan. Ini Giving Opinion.']
+];
+document.getElementById('quick').innerHTML=quick.map((x,i)=>`<button class="choice" onclick="document.getElementById('quickResult').textContent='${x[1]}'">${x[0]}</button>`).join('');
+
+const games=[
+{title:'Choose the Expression',q:'Which expression asks for an opinion?',o:['I think so.','What do you think?','I agree.'],a:1},
+{title:'Complete the Dialogue',q:'A: What do you think? B: _____, it is useful.',o:['In my opinion','Good morning','See you'],a:0},
+{title:'Arrange the Words',q:'Susun kata menjadi kalimat yang benar:',words:['think','What','you','do','about','it?'],answer:'What do you think about it?'},
+{title:'Opinion Challenge',q:'Your friend says exercise is important. What is a good response?',o:['I agree with you.','Be quiet!','You are wrong!'],a:0}
+];
+function play(i){
+let area=document.getElementById('gameArea');
+area.classList.remove('hidden');
+document.getElementById('gameTitle').textContent=i===4?'Memory Matching':games[i].title;
+let content=document.getElementById('gameContent');
+let feedback=document.getElementById('gameFeedback');
+feedback.textContent='';
+if(i===4){
+let pairs=[['I agree','Saya setuju'],['Opinion','Pendapat'],['I think','Saya pikir']];
+let cards=pairs.flatMap((p,k)=>p.map((v,j)=>({v,k}))).sort(()=>Math.random()-.5);
+let opened=[],matched=[];
+content.innerHTML='<div class="grid">'+cards.map((c,k)=>`<button class="choice" data-k="${k}">❔</button>`).join('')+'</div>';
+content.querySelectorAll('button').forEach((b,k)=>b.onclick=()=>{
+if(opened.includes(k)||matched.includes(k)||opened.length===2)return;
+b.textContent=cards[k].v;opened.push(k);
+if(opened.length===2){
+if(cards[opened[0]].k===cards[opened[1]].k){
+matched.push(...opened);opened=[];
+feedback.textContent='✓ Correct pair! '+matched.length/2+'/3';
+if(matched.length===6)feedback.textContent='🎉 Excellent! All pairs found!';
+}else setTimeout(()=>{opened.forEach(x=>content.querySelectorAll('button')[x].textContent='❔');opened=[]},800);
+}
+});
+return;
+}
+if(i===2){
+let words=[...games[i].words].sort(()=>Math.random()-.5),selected=[];
+content.innerHTML='<div id="pool"></div><p id="sentence" class="feedback"></p><button class="action yellow" id="check">Check</button>';
+words.forEach(w=>{
+let b=document.createElement('button');b.className='action';b.textContent=w;
+b.onclick=()=>{if(b.disabled)return;b.disabled=true;selected.push(w);document.getElementById('sentence').textContent=selected.join(' ')};
+document.getElementById('pool').appendChild(b);
+});
+document.getElementById('check').onclick=()=>feedback.textContent=selected.join(' ')===games[i].answer?'✓ Correct!':'Try again!';
+return;
+}
+let g=games[i];
+content.innerHTML='<h3>'+g.q+'</h3>'+g.o.map((o,k)=>`<button class="choice" onclick="document.getElementById('gameFeedback').textContent=${k===g.a?JSON.stringify('✓ Correct!'):JSON.stringify('Try again!')};">${o}</button>`).join('');
+}
+
+const qs=[
+{q:'Which expression asks for an opinion?',o:['I agree.','What do you think?','I believe.','Exactly!'],a:1},
+{q:'Which expression gives an opinion?',o:['What is your view?','In my opinion, it is useful.','Do you agree?','What do you think?'],a:1},
+{q:'Which sentence shows agreement?',o:['I disagree.','I agree with you.','I am not sure.','What is your opinion?'],a:1},
+{q:'Which expression shows polite disagreement?',o:['You are wrong!','Be quiet!','I see your point, but I disagree.','Exactly!'],a:2},
+{q:'Select ALL expressions of giving opinion.',o:['I believe that...','What do you think?','In my opinion...','Do you agree?'],a:[0,2],multi:true},
+{q:'Match: I agree with you.',o:['Saya setuju denganmu','Apa pendapatmu','Saya tidak setuju'],a:0},
+{q:'Arrange: In / my / opinion, / English / is / interesting.',o:['In my opinion, English is interesting.','English my opinion is interesting.','Opinion in English is my.'],a:0},
+{q:'Complete: _____, social media has many benefits.',o:['In my opinion','What do you think','Do you agree'],a:0},
+{q:'A: What do you think about reading? B: _____, it is a good habit.',o:['In my opinion','What is your opinion','Do you think'],a:0},
+{q:'Which word means pendapat?',o:['Agreement','Opinion','Disagreement'],a:1}
+];
+let current=0,answers=Array(10).fill(null),finished=false;
+function render(){
+let q=qs[current],html=`<span class="tag">SOAL ${current+1}/10</span><h3>${q.q}</h3>`;
+html+=q.o.map((o,i)=>`<button class="choice ${q.multi&&answers[current]?.includes(i)?'selected':answers[current]===i?'selected':''}" onclick="answer(${i})">${String.fromCharCode(65+i)}. ${o}</button>`).join('');
+if(q.multi)html+='<p class="muted">Pilih dua jawaban yang tepat.</p>';
+document.getElementById('question').innerHTML=html;
+document.getElementById('navigation').innerHTML=`<button class="action" onclick="move(-1)" ${current===0?'disabled':''}>Sebelumnya</button><button class="action" onclick="move(1)" ${current===9?'disabled':''}>Berikutnya</button><p>Terjawab: ${answers.filter(x=>x!==null).length}/10</p>`;
+}
+function answer(i){
+if(finished)return;
+if(qs[current].multi){
+let a=answers[current]||[];
+answers[current]=a.includes(i)?a.filter(x=>x!==i):[...a,i];
+}else answers[current]=i;
+render();
+}
+function move(n){current=Math.max(0,Math.min(9,current+n));render()}
+function finish(){
+if(finished)return;
+if(answers.some(x=>x===null)){document.getElementById('result').textContent='Lengkapi semua soal terlebih dahulu.';return}
+let score=qs.reduce((s,q,i)=>{
+let a=answers[i];
+let correct=q.multi?Array.isArray(a)&&a.length===2&&q.a.every(x=>a.includes(x)):a===q.a;
+return s+(correct?10:0);
+},0);
+finished=true;
+document.getElementById('result').innerHTML='<h3>Evaluasi selesai!</h3>Nilai akhir: <b>'+score+'/100</b>';
+document.getElementById('certName').textContent=document.getElementById('student').value||'Student';
+document.getElementById('certScore').textContent='Score: '+score+'/100';
+document.getElementById('certDate').textContent=new Date().toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'});
+document.getElementById('certificate').classList.remove('hidden');
+document.getElementById('certificate').scrollIntoView({behavior:'smooth'});
+}
+render();
+</script>
+</body>
+</html>
